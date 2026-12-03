@@ -1,0 +1,26 @@
+# Environnement virtuel
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Données et modèles (optionnel, si vous ne voulez pas les versionner)
+# data/*.xlsx
+# ml/notebooks/*.xlsx
+# backend/models/*.pkl
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

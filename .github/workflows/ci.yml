@@ -1,0 +1,41 @@
+name: CI - Tests et Validation
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Récupérer le code
+      uses: actions/checkout@v4
+
+    - name: Configurer Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+
+    - name: Installer les dépendances
+      run: |
+        python -m pip install --upgrade pip
+        pip install pandas numpy scikit-learn sqlalchemy psycopg2-binary streamlit pycaret joblib
+
+    - name: Vérifier la syntaxe Python
+      run: |
+        python -m py_compile frontend/app.py
+        python -m py_compile ml/notebooks/import_data.py
+        python -m py_compile ml/notebooks/02_clustering.py
+        python -m py_compile ml/notebooks/03_supervised_all.py
+
+    - name: Vérifier que le modèle existe
+      run: |
+        if [ -f "backend/models/modele_reproduction_final.pkl" ]; then
+          echo "✅ Modèle trouvé."
+        else
+          echo "❌ Modèle non trouvé."
+          exit 1
+        fi
